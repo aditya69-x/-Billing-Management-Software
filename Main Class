@@ -1,0 +1,82 @@
+Main.java
+
+import java.util.Date;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        CustomerDAO customerDAO = new CustomerDAO();
+        ProductDAO productDAO = new ProductDAO();
+        InvoiceDAO invoiceDAO = new InvoiceDAO();
+
+        while (true) {
+            System.out.println("\n=== Billing Management Software ===");
+            System.out.println("1. Add Customer");
+            System.out.println("2. View Customers");
+            System.out.println("3. Add Product");
+            System.out.println("4. View Products");
+            System.out.println("5. Create Invoice");
+            System.out.println("6. Exit");
+            System.out.print("Choose option: ");
+            int choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Enter name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Enter email: ");
+                    String email = sc.nextLine();
+                    System.out.print("Enter phone: ");
+                    String phone = sc.nextLine();
+                    Customer customer = new Customer();
+                    customer.setName(name);
+                    customer.setEmail(email);
+                    customer.setPhone(phone);
+                    customerDAO.addCustomer(customer);
+                }
+                case 2 -> {
+                    List<Customer> customers = customerDAO.getAllCustomers();
+                    for (Customer c : customers) {
+                        System.out.println(c.getId() + " | " + c.getName() + " | " + c.getEmail() + " | " + c.getPhone());
+                    }
+                }
+                case 3 -> {
+                    System.out.print("Enter product name: ");
+                    String name = sc.nextLine();
+                    System.out.print("Enter price: ");
+                    double price = sc.nextDouble();
+                    sc.nextLine();
+                    Product product = new Product();
+                    product.setName(name);
+                    product.setPrice(price);
+                    productDAO.addProduct(product);
+                }
+                case 4 -> {
+                    List<Product> products = productDAO.getAllProducts();
+                    for (Product p : products) {
+                        System.out.println(p.getId() + " | " + p.getName() + " | " + p.getPrice());
+                    }
+                }
+                case 5 -> {
+                    System.out.print("Enter Customer ID: ");
+                    int customerId = sc.nextInt();
+                    System.out.print("Enter Total Amount: ");
+                    double amount = sc.nextDouble();
+                    Invoice invoice = new Invoice();
+                    invoice.setCustomerId(customerId);
+                    invoice.setTotalAmount(amount);
+                    invoice.setDate(new Date());
+                    invoiceDAO.createInvoice(invoice);
+                }
+                case 6 -> {
+                    System.out.println("Exiting...");
+                    System.exit(0);
+                }
+                default -> System.out.println("Invalid choice!");
+            }
+        }
+    }
+}
